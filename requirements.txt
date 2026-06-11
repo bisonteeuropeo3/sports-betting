@@ -1,0 +1,5 @@
+# Install the project (editable) with its core dependencies:
+#     pip install -e .
+# Optional extras:
+#     pip install -e .[weather,dev]
+-e .

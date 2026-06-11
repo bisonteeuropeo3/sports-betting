@@ -1,0 +1,41 @@
+# Default experiment configuration.
+# Loaded by sportsbetting.config.load_config(); override per-experiment by copying this file.
+
+data:
+  # Earliest match year to include. International football before ~1990 is a different game
+  # (and sparsely recorded); keep deep history but allow trimming for modern-relevance.
+  min_year: 1990
+  include_friendlies: true
+
+holdout:
+  # Qatar 2022: opening match 2022-11-20, final 2022-12-18.
+  wc2022_start: "2022-11-20"
+  wc2022_end: "2022-12-18"
+
+elo:
+  initial_rating: 1500
+  k_factor: 40            # base K; scaled by goal margin and match importance
+  home_advantage: 65      # Elo points added to the home side (0 at neutral venues)
+  mov_enabled: true       # margin-of-victory multiplier (World Football Elo style)
+
+goal_model:
+  # Time-decay half-life in days for Dixon-Coles / Poisson weighting.
+  time_decay_half_life_days: 730   # ~2 years
+  max_goals: 10                    # truncation for the scoreline distribution
+
+features:
+  form_window: 10                  # matches in the rolling-form window
+  rest_lookback_days: 60           # window for congestion / matches-played count
+
+backtest:
+  start_year: 2006                 # first season included in walk-forward evaluation
+  retrain_frequency: "tournament"  # how often to refit (tournament | yearly | monthly)
+
+betting:
+  devig_method: "proportional"     # proportional | shin
+  edge_threshold: 0.03             # min (model_prob - implied_prob) to place a bet
+  staking: "kelly"                 # kelly | flat
+  kelly_fraction: 0.25             # fractional Kelly
+  flat_stake: 1.0
+
+random_seed: 42

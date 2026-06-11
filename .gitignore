@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+
+# Data (cached + regenerable; never commit raw pulls)
+data/raw/
+data/interim/
+data/processed/
+*.parquet
+*.feather
+
+# Reports artifacts (keep dir, ignore generated figures)
+reports/figures/
+reports/*.png
+reports/*.html
+
+# Secrets / API keys
+.env
+*.key
+configs/secrets.yaml
+
+# OS
+.DS_Store
+Thumbs.db
